@@ -12,6 +12,7 @@ import {
 import type { StoreProduct } from '@/types/catalog';
 import { ProductImage } from '@/components/ProductImage';
 import { useBasket } from '@/components/BasketContext';
+import { fetchCatalogFromBrowser } from '@/lib/client-catalog';
 import {
   formatKes,
   formatProductTitle,
@@ -28,11 +29,36 @@ const AUTO_ADVANCE_MS = 6500;
 
 export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
   const { addItem } = useBasket();
+  const [fallbackProducts, setFallbackProducts] = useState<StoreProduct[] | null>(
+    null,
+  );
+  const [isBrowserLoading, setIsBrowserLoading] = useState(products.length === 0);
   const [slideIndex, setSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [addedId, setAddedId] = useState<string | null>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (products.length > 0) {
+      setIsBrowserLoading(false);
+      return;
+    }
+    let active = true;
+    setIsBrowserLoading(true);
+    fetchCatalogFromBrowser().then((snapshot) => {
+      if (!active) return;
+      if (snapshot.products.length > 0) {
+        setFallbackProducts(snapshot.products);
+      }
+      setIsBrowserLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [products.length]);
+
+  const sourceProducts = products.length > 0 ? products : (fallbackProducts ?? []);
 
   // Present the entire catalogue ordered with balanced visual variety first.
   const orderedProducts = useMemo(() => {
@@ -47,7 +73,7 @@ export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
       'blanched-sheveve',
       'raw-kienyenji-chicken',
     ];
-    return [...products].sort((a, b) => {
+    return [...sourceProducts].sort((a, b) => {
       const ia = leadOrder.indexOf(a.slug);
       const ib = leadOrder.indexOf(b.slug);
       if (ia !== -1 && ib !== -1) return ia - ib;
@@ -55,7 +81,7 @@ export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
       if (ib !== -1) return 1;
       return 0;
     });
-  }, [products]);
+  }, [sourceProducts]);
 
   const slides = useMemo(() => {
     const chunks: StoreProduct[][] = [];
@@ -136,6 +162,21 @@ export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
   };
 
   if (orderedProducts.length === 0) {
+    if (isBrowserLoading) {
+      return (
+        <div
+          className="grid shrink-0 grid-cols-12 gap-3.5 sm:h-[480px] sm:grid-rows-1 sm:gap-4"
+          aria-label="Loading catalogue showcase"
+        >
+          <div className="col-span-12 h-[300px] animate-pulse rounded-2xl border border-white/15 bg-white/10 sm:col-span-7 sm:h-full" />
+          <div className="col-span-12 grid grid-cols-2 gap-3.5 sm:col-span-5 sm:h-full sm:grid-cols-1 sm:grid-rows-2 sm:gap-4">
+            <div className="h-[180px] animate-pulse rounded-2xl border border-white/15 bg-white/10 sm:h-full" />
+            <div className="h-[180px] animate-pulse rounded-2xl border border-white/15 bg-white/10 sm:h-full" />
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div className="flex min-h-[440px] flex-col items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-8 text-center backdrop-blur-sm">
         <p className="font-display text-xl font-semibold text-white">

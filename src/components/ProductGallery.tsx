@@ -6,9 +6,14 @@ import { ProductImage } from '@/components/ProductImage';
 interface ProductGalleryProps {
   name: string;
   images: string[];
+  fallbackSrc?: string;
 }
 
-export function ProductGallery({ name, images }: ProductGalleryProps) {
+export function ProductGallery({
+  name,
+  images,
+  fallbackSrc,
+}: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeUrl = images[activeIndex] ?? null;
 
@@ -17,6 +22,7 @@ export function ProductGallery({ name, images }: ProductGalleryProps) {
       <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#c4dcf2] bg-[#e2eef9]">
         <ProductImage
           src={activeUrl}
+          fallbackSrc={fallbackSrc}
           alt={name}
           priority
           className="h-full w-full object-cover"
@@ -41,6 +47,7 @@ export function ProductGallery({ name, images }: ProductGalleryProps) {
               >
                 <ProductImage
                   src={url}
+                  fallbackSrc={fallbackSrc}
                   alt={`${name} thumbnail ${idx + 1}`}
                   className="h-full w-full object-cover"
                 />

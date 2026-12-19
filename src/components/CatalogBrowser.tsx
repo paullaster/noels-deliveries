@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState, useTransition } from 'react';
+import React, { useEffect, useMemo, useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { CatalogSnapshot, StoreProduct } from '@/types/catalog';
 import { refreshCatalogAction } from '@/lib/actions';
+import { fetchCatalogFromBrowser } from '@/lib/client-catalog';
 import {
   formatKes,
   formatProductTitle,
@@ -37,14 +38,42 @@ export function CatalogBrowser({
 }: CatalogBrowserProps) {
   const router = useRouter();
   const { addItem, openDrawer } = useBasket();
+  const [clientSnapshot, setClientSnapshot] = useState<CatalogSnapshot | null>(
+    null,
+  );
+  const [isBrowserLoading, setIsBrowserLoading] = useState(
+    snapshot.products.length === 0,
+  );
+
+  useEffect(() => {
+    if (snapshot.products.length > 0) {
+      setIsBrowserLoading(false);
+      return;
+    }
+    let active = true;
+    setIsBrowserLoading(true);
+    fetchCatalogFromBrowser().then((loaded) => {
+      if (!active) return;
+      if (loaded.products.length > 0) {
+        setClientSnapshot(loaded);
+      }
+      setIsBrowserLoading(false);
+    });
+    return () => {
+      active = false;
+    };
+  }, [snapshot.products.length]);
+
+  const activeSnapshot =
+    snapshot.products.length > 0 ? snapshot : (clientSnapshot ?? snapshot);
 
   const resolvedInitialCategory = useMemo(() => {
     if (!initialCategory || initialCategory === 'ALL') return 'ALL';
-    const match = snapshot.categories.find(
+    const match = activeSnapshot.categories.find(
       (c) => c.name.toLowerCase() === initialCategory.toLowerCase(),
     );
     return match ? match.name : 'ALL';
-  }, [initialCategory, snapshot.categories]);
+  }, [initialCategory, activeSnapshot.categories]);
 
   const [selectedCategory, setSelectedCategory] = useState<string>(
     resolvedInitialCategory,
@@ -56,9 +85,15 @@ export function CatalogBrowser({
   const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
   const [isRefreshing, startRefreshTransition] = useTransition();
 
+  useEffect(() => {
+    if (resolvedInitialCategory !== 'ALL') {
+      setSelectedCategory(resolvedInitialCategory);
+    }
+  }, [resolvedInitialCategory]);
+
   const prepOptions = useMemo(() => {
     const counts = new Map<string, number>();
-    for (const p of snapshot.products) {
+    for (const p of activeSnapshot.products) {
       if (
         selectedCategory !== 'ALL' &&
         p.category.toLowerCase() !== selectedCategory.toLowerCase()
@@ -69,11 +104,11 @@ export function CatalogBrowser({
       counts.set(prep, (counts.get(prep) ?? 0) + 1);
     }
     return Array.from(counts.entries()).map(([name, count]) => ({ name, count }));
-  }, [snapshot.products, selectedCategory]);
+  }, [activeSnapshot.products, selectedCategory]);
 
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    const list = snapshot.products.filter((product) => {
+    const list = activeSnapshot.products.filter((product) => {
       if (
         selectedCategory !== 'ALL' &&
         product.category.toLowerCase() !== selectedCategory.toLowerCase()
@@ -129,7 +164,7 @@ export function CatalogBrowser({
       return 0;
     });
   }, [
-    snapshot.products,
+    activeSnapshot.products,
     selectedCategory,
     selectedPrep,
     searchQuery,
@@ -139,6 +174,10 @@ export function CatalogBrowser({
 
   const handleRetry = () => {
     startRefreshTransition(async () => {
+      const loaded = await fetchCatalogFromBrowser();
+      if (loaded.products.length > 0) {
+        setClientSnapshot(loaded);
+      }
       await refreshCatalogAction();
       router.refresh();
     });
@@ -183,7 +222,7 @@ export function CatalogBrowser({
           </div>
 
           <p className="font-mono text-xs font-medium text-[#cce5ff] tabular-nums whitespace-nowrap shrink-0">
-            {filteredProducts.length} of {snapshot.products.length} cuts
+            {filteredProducts.length} of {activeSnapshot.products.length} cuts
           </p>
         </div>
       </section>
@@ -210,11 +249,11 @@ export function CatalogBrowser({
               >
                 <span>All Products</span>
                 <span className="font-mono tabular-nums opacity-85">
-                  ({snapshot.products.length})
+                  ({activeSnapshot.products.length})
                 </span>
               </button>
 
-              {snapshot.categories.map((cat) => {
+              {activeSnapshot.categories.map((cat) => {
                 const active = selectedCategory === cat.name;
                 return (
                   <button
@@ -325,13 +364,22 @@ export function CatalogBrowser({
           </div>
         </div>
 
-        {/* Error State */}
-        {snapshot.error && snapshot.products.length === 0 ? (
+        {/* Loading / Error State */}
+        {isBrowserLoading && activeSnapshot.products.length === 0 ? (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="aspect-[4/3] animate-pulse rounded-2xl bg-[#e2eef9]"
+              />
+            ))}
+          </div>
+        ) : activeSnapshot.error && activeSnapshot.products.length === 0 ? (
           <div className="rounded-2xl border border-[#c4dcf2] bg-white p-12 text-center">
             <p className="font-display text-xl font-semibold text-[#08192b]">
               Catalogue temporarily unreachable
             </p>
-            <p className="mt-2 text-sm text-[#3f5872]">{snapshot.error}</p>
+            <p className="mt-2 text-sm text-[#3f5872]">{activeSnapshot.error}</p>
             <button
               type="button"
               onClick={handleRetry}
@@ -352,7 +400,7 @@ export function CatalogBrowser({
             </p>
             <p className="mt-2 text-sm text-[#3f5872]">
               Adjust your search term or clear the filters to view all{' '}
-              {snapshot.products.length} available products.
+              {activeSnapshot.products.length} available products.
             </p>
             <button
               type="button"

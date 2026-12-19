@@ -1,7 +1,6 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { cacheLife, cacheTag } from 'next/cache';
 import { ArrowLeft } from 'lucide-react';
 import { getCatalog, getProductBySlug } from '@/lib/catalog';
@@ -15,6 +14,7 @@ import {
 import { ProductGallery } from '@/components/ProductGallery';
 import { ProductPurchaseModule } from '@/components/ProductPurchaseModule';
 import { ProductImage } from '@/components/ProductImage';
+import { ClientProductFallback } from '@/components/ClientProductFallback';
 import { JsonLd } from '@/components/JsonLd';
 import {
   buildBreadcrumbJsonLd,
@@ -174,7 +174,7 @@ async function ProductDetailContent({
   const product = await getProductBySlug(slug);
 
   if (!product) {
-    notFound();
+    return <ClientProductFallback slug={slug} />;
   }
 
   const galleryImages = [
@@ -222,7 +222,11 @@ async function ProductDetailContent({
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:sticky lg:top-24 lg:col-span-7">
-            <ProductGallery name={displayTitle} images={galleryImages} />
+            <ProductGallery
+              name={displayTitle}
+              images={galleryImages}
+              fallbackSrc={getFallbackProductImage(product)}
+            />
           </div>
 
           <div className="space-y-6 lg:col-span-5">

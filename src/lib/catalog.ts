@@ -100,6 +100,13 @@ async function hydrateProductMedia(product: StoreProduct): Promise<StoreProduct>
   };
 }
 
+const STORE_FETCH_HEADERS = {
+  Accept: 'application/json',
+  'Accept-Language': 'en-KE,en;q=0.9',
+  'User-Agent':
+    'Mozilla/5.0 (compatible; NoelsFishDelivery/1.0; +https://www.noelsdeliveries.com)',
+};
+
 /**
  * Fetches the full product catalogue from shop.noelsdeliveries.com
  * and caches it via Next.js 16 Cache Components (`'use cache'`).
@@ -121,7 +128,8 @@ export async function getCatalog(): Promise<CatalogSnapshot> {
       }
 
       const response = await fetch(url.toString(), {
-        headers: { Accept: 'application/json' },
+        headers: STORE_FETCH_HEADERS,
+        signal: AbortSignal.timeout(8000),
       });
 
       if (!response.ok) {
@@ -164,6 +172,8 @@ export async function getCatalog(): Promise<CatalogSnapshot> {
       error: null,
     };
   } catch (err) {
+    // Keep upstream failures cached very briefly so recovery is immediate.
+    cacheLife({ stale: 0, revalidate: 10, expire: 30 });
     return {
       products: [],
       categories: [],
@@ -190,7 +200,8 @@ export async function getProductBySlug(slug: string): Promise<StoreProduct | nul
     const response = await fetch(
       `${SHOP_BASE_URL}/api/store/products/${encodeURIComponent(slug)}`,
       {
-        headers: { Accept: 'application/json' },
+        headers: STORE_FETCH_HEADERS,
+        signal: AbortSignal.timeout(8000),
       },
     );
 
@@ -205,6 +216,7 @@ export async function getProductBySlug(slug: string): Promise<StoreProduct | nul
     const raw = (await response.json()) as StoreProduct;
     return await hydrateProductMedia(raw);
   } catch {
+    cacheLife({ stale: 0, revalidate: 10, expire: 30 });
     return null;
   }
 }
