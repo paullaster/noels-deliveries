@@ -1,0 +1,6 @@
+{
+  "name": "Noels Fish Delivery",
+  "description": "Delivering freshness on every meal — fresh Lake Victoria fish, free-range Kienyeji chicken, and indigenous farm vegetables prepared in Nairobi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+:root {
+  --brand-pink: #d80063;
+  --brand-pink-deep: #9e0048;
+  --brand-pink-velvet: #7a0038;
+  --brand-pink-bright: #ec0d72;
+  --brand-pink-soft: #f8d1e3;
+  --brand-pink-blush: #fdf2f7;
+  --brand-pink-rose: #fae6ef;
+  --brand-pink-line: #f0c7da;
+  --brand-pink-ink: #b00050;
+
+  --brand-blue: #0066c4;
+  --brand-blue-hover: #00529e;
+  --brand-blue-deep: #003e78;
+  --brand-blue-soft: #e6f0fb;
+  --brand-blue-ink: #0054a3;
+
+  --canvas: #fdf2f7;
+  --surface: #ffffff;
+  --ink: #1e0a14;
+  --ink-body: #3d1f2e;
+  --ink-muted: #664454;
+}
+
+@theme inline {
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.pink-stage {
+  background:
+    radial-gradient(62% 72% at 86% 18%, rgba(255, 118, 180, 0.28) 0%, rgba(216, 0, 99, 0) 68%),
+    radial-gradient(50% 60% at 10% 85%, rgba(0, 102, 196, 0.22) 0%, rgba(216, 0, 99, 0) 70%),
+    linear-gradient(135deg, #d80063 0%, #c20058 54%, #990046 100%);
+}
+
+.pink-footer {
+  background:
+    radial-gradient(45% 80% at 100% 0%, rgba(0, 102, 196, 0.18) 0%, rgba(122, 0, 56, 0) 65%),
+    linear-gradient(180deg, #990046 0%, #7a0038 100%);
+}
+
+.blue-action {
+  background-color: var(--brand-blue);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -12px rgba(0, 58, 118, 0.58);
+}
+
+.blue-action:hover:not(:disabled) {
+  background-color: var(--brand-blue-hover);
+}
+
+@keyframes heroSlideFade {
+  from {
+    opacity: 0.35;
+    transform: translate3d(14px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-slide-enter {
+  animation: heroSlideFade 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide-enter {
+    animation: none;
+  }
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
