@@ -141,13 +141,13 @@ export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
         <p className="font-display text-xl font-semibold text-white">
           Catalogue temporarily unavailable
         </p>
-        <p className="mt-2 max-w-sm text-sm text-[#ffe1ee]">
+        <p className="mt-2 max-w-sm text-sm text-[#dceeff]">
           Visit the full catalogue page to retry loading our latest cuts and
           pricing.
         </p>
         <Link
           href="/catalogue"
-          className="blue-action mt-5 inline-flex h-10 items-center gap-2 rounded-lg px-5 text-xs font-semibold ring-1 ring-white/25 transition-colors"
+          className="pink-action mt-5 inline-flex h-10 items-center gap-2 rounded-lg px-5 text-xs font-semibold ring-1 ring-white/25 transition-colors"
         >
           Open Catalogue
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -179,7 +179,7 @@ export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
       <Link
         key={product.id}
         href={`/products/${product.slug}`}
-        className="group relative block h-full w-full overflow-hidden rounded-2xl bg-[#260716] ring-1 ring-white/20 shadow-[0_24px_48px_-22px_rgba(48,0,22,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="group relative block h-full w-full overflow-hidden rounded-2xl bg-[#061b30] ring-1 ring-white/20 shadow-[0_24px_48px_-22px_rgba(0,26,56,0.7)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         <ProductImage
           src={product.imageUrl}
@@ -188,12 +188,12 @@ export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
           priority={safeSlideIndex === 0}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1f0411]/90 via-[#1f0411]/30 to-[#1f0411]/10 transition-opacity duration-300 group-hover:from-[#1f0411]/95" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041526]/90 via-[#041526]/30 to-[#041526]/10 transition-opacity duration-300 group-hover:from-[#041526]/95" />
 
         {variant === 'primary' || variant === 'solo' ? (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute top-0 left-0 h-full w-1.5 bg-gradient-to-b from-[#0073e6] via-[#0066c4] to-[#ffffff]/80"
+            className="pointer-events-none absolute top-0 left-0 h-full w-1.5 bg-gradient-to-b from-[#ec0d72] via-[#d80063] to-[#ffffff]/80"
           />
         ) : null}
 
@@ -205,8 +205,8 @@ export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
           aria-label={`Add ${title} to basket`}
           className={`absolute top-3.5 right-3.5 z-10 inline-flex h-9 items-center gap-1 rounded-lg px-3 text-xs font-semibold ring-1 ring-white/25 backdrop-blur-md transition-all duration-200 ${
             isAdded
-              ? 'bg-white text-[#0066c4]'
-              : 'bg-[#0066c4]/92 text-white hover:bg-[#00529e]'
+              ? 'bg-white text-[#d80063]'
+              : 'bg-[#d80063]/92 text-white hover:bg-[#b50053]'
           } disabled:cursor-not-allowed disabled:bg-black/45 disabled:text-white/50 disabled:ring-0`}
         >
           {isAdded ? (
@@ -230,7 +230,7 @@ export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
             variant === 'primary' || variant === 'solo' ? 'left-5 sm:left-6' : 'left-4 sm:left-5'
           }`}
         >
-          <p className="text-[11px] font-medium tracking-wide text-[#ffdce9]">
+          <p className="text-[11px] font-medium tracking-wide text-[#d6eaff]">
             {product.category} <span aria-hidden="true">·</span> {prep}
           </p>
           <div className="mt-1 flex items-end justify-between gap-3">
@@ -343,7 +343,7 @@ export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
                   onClick={() => setSlideIndex(idx)}
                   className={`h-1.5 rounded-full transition-all duration-200 ${
                     active
-                      ? 'w-7 bg-[#0066c4] ring-1 ring-white/60'
+                      ? 'w-7 bg-[#d80063] ring-1 ring-white/60'
                       : 'w-2.5 bg-white/35 hover:bg-white/65'
                   }`}
                 />
@@ -355,7 +355,7 @@ export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
         <div className="flex items-center gap-2">
           <Link
             href="/catalogue"
-            className="mr-1 inline-flex items-center gap-1 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:text-[#ffd6e8]"
+            className="mr-1 inline-flex items-center gap-1 text-xs font-semibold text-white whitespace-nowrap shrink-0 transition-colors hover:text-[#cce5ff]"
           >
             <span>View all</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -365,7 +365,7 @@ export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
             type="button"
             onClick={goPrev}
             aria-label="Previous 3 products"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-sm transition-colors hover:border-[#0066c4] hover:bg-[#0066c4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-sm transition-colors hover:border-[#d80063] hover:bg-[#d80063] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -373,7 +373,7 @@ export function HeroCatalogueSlider({ products }: HeroCatalogueSliderProps) {
             type="button"
             onClick={goNext}
             aria-label="Next 3 products"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-sm transition-colors hover:border-[#0066c4] hover:bg-[#0066c4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-sm transition-colors hover:border-[#d80063] hover:bg-[#d80063] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>

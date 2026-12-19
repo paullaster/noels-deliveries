@@ -25,7 +25,7 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/15 bg-[#c20058]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-white/15 bg-[#0057a8]/95 backdrop-blur-md">
       <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-3 sm:gap-8 sm:px-6 sm:py-3.5">
         {/* Zone 1: Brand Wordmark */}
         <Link
@@ -65,7 +65,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={openDrawer}
-            className="blue-action inline-flex h-10 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold whitespace-nowrap shrink-0 ring-1 ring-white/25 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2 sm:px-4 sm:text-sm"
+            className="pink-action inline-flex h-10 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold whitespace-nowrap shrink-0 ring-1 ring-white/25 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-2 sm:px-4 sm:text-sm"
           >
             <ShoppingBag className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Basket</span>
@@ -92,7 +92,7 @@ export function SiteHeader() {
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-white/15 bg-[#9e0048] px-4 py-3 md:hidden"
+          className="border-t border-white/15 bg-[#004485] px-4 py-3 md:hidden"
         >
           <ul className="divide-y divide-white/10">
             {NAV_LINKS.map((link) => {

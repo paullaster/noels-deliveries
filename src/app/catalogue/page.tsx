@@ -135,12 +135,12 @@ async function CatalogueContent({
 function CatalogueSkeleton() {
   return (
     <div className="mx-auto max-w-[1280px] space-y-8 px-4 py-12 sm:px-6">
-      <div className="h-14 w-80 animate-pulse rounded-xl bg-[#fae6ef]" />
+      <div className="h-14 w-80 animate-pulse rounded-xl bg-[#e2eef9]" />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 6 }).map((_, idx) => (
           <div
             key={idx}
-            className="aspect-[4/3] animate-pulse rounded-2xl bg-[#fae6ef]"
+            className="aspect-[4/3] animate-pulse rounded-2xl bg-[#e2eef9]"
           />
         ))}
       </div>
@@ -154,7 +154,7 @@ export default function CataloguePage({
   searchParams: Promise<{ category?: string; q?: string }>;
 }) {
   return (
-    <div className="bg-[#fdf2f7]">
+    <div className="bg-[#f0f6fc]">
       <Suspense fallback={<CatalogueSkeleton />}>
         <CatalogueContent searchParams={searchParams} />
       </Suspense>

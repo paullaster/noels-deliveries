@@ -15,7 +15,7 @@ export function BrandMark({ inverted = false, size = 'header' }: BrandMarkProps)
     <span
       className={`relative inline-flex items-center justify-center overflow-hidden whitespace-nowrap shrink-0 ${frameClass} ${
         inverted
-          ? 'rounded-xl bg-white shadow-[0_6px_18px_-8px_rgba(48,0,22,0.5)]'
+          ? 'rounded-xl bg-white shadow-[0_6px_18px_-8px_rgba(0,26,56,0.5)]'
           : ''
       }`}
     >

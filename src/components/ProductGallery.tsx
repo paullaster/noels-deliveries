@@ -14,7 +14,7 @@ export function ProductGallery({ name, images }: ProductGalleryProps) {
 
   return (
     <div className="space-y-3">
-      <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#f0c7da] bg-[#fae6ef]">
+      <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[#c4dcf2] bg-[#e2eef9]">
         <ProductImage
           src={activeUrl}
           alt={name}
@@ -33,10 +33,10 @@ export function ProductGallery({ name, images }: ProductGalleryProps) {
                 type="button"
                 onClick={() => setActiveIndex(idx)}
                 aria-label={`View ${name} photo ${idx + 1}`}
-                className={`aspect-[4/3] overflow-hidden rounded-lg border bg-[#fae6ef] transition-all ${
+                className={`aspect-[4/3] overflow-hidden rounded-lg border bg-[#e2eef9] transition-all ${
                   isSelected
-                    ? 'border-[#0066c4] ring-2 ring-[#0066c4]/30'
-                    : 'border-[#f0c7da] opacity-80 hover:opacity-100'
+                    ? 'border-[#d80063] ring-2 ring-[#d80063]/30'
+                    : 'border-[#c4dcf2] opacity-80 hover:opacity-100'
                 }`}
               >
                 <ProductImage

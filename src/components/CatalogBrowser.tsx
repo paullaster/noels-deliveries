@@ -166,23 +166,23 @@ export function CatalogBrowser({
   return (
     <div>
       {/* Full-Bleed Berry Pink Editorial Header Band */}
-      <section className="pink-stage border-b border-white/15 text-white">
+      <section className="blue-stage border-b border-white/15 text-white">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-3 px-4 py-12 sm:px-6 md:flex-row md:items-end md:justify-between lg:py-14">
           <div>
-            <p className="text-xs font-semibold tracking-wider text-[#ffd6e8] uppercase">
+            <p className="text-xs font-semibold tracking-wider text-[#cce5ff] uppercase">
               Our Collection
             </p>
             <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-white sm:text-5xl">
               Catalogue
             </h1>
-            <p className="mt-2.5 max-w-xl text-sm text-[#ffe6f1] sm:text-base">
+            <p className="mt-2.5 max-w-xl text-sm text-[#e6f3ff] sm:text-base">
               Fresh Lake Victoria fish, free-range Kienyeji chicken, and
               indigenous Kenyan greens—cleaned, sealed, and priced per pack or
               kilogram.
             </p>
           </div>
 
-          <p className="font-mono text-xs font-medium text-[#ffd6e8] tabular-nums whitespace-nowrap shrink-0">
+          <p className="font-mono text-xs font-medium text-[#cce5ff] tabular-nums whitespace-nowrap shrink-0">
             {filteredProducts.length} of {snapshot.products.length} cuts
           </p>
         </div>
@@ -193,7 +193,7 @@ export function CatalogBrowser({
         <div className="space-y-3.5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div
-              className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#f0c7da] bg-white p-1.5"
+              className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#c4dcf2] bg-white p-1.5"
               role="tablist"
               aria-label="Product categories"
             >
@@ -204,8 +204,8 @@ export function CatalogBrowser({
                 onClick={() => handleCategoryChange('ALL')}
                 className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                   selectedCategory === 'ALL'
-                    ? 'bg-[#d80063] text-white shadow-sm'
-                    : 'text-[#664454] hover:bg-[#fdf2f7] hover:text-[#1e0a14]'
+                    ? 'bg-[#0066c4] text-white shadow-sm'
+                    : 'text-[#3f5872] hover:bg-[#f0f6fc] hover:text-[#08192b]'
                 }`}
               >
                 <span>All Products</span>
@@ -225,8 +225,8 @@ export function CatalogBrowser({
                     onClick={() => handleCategoryChange(cat.name)}
                     className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                       active
-                        ? 'bg-[#d80063] text-white shadow-sm'
-                        : 'text-[#664454] hover:bg-[#fdf2f7] hover:text-[#1e0a14]'
+                        ? 'bg-[#0066c4] text-white shadow-sm'
+                        : 'text-[#3f5872] hover:bg-[#f0f6fc] hover:text-[#08192b]'
                     }`}
                   >
                     <span>{cat.name}</span>
@@ -241,7 +241,7 @@ export function CatalogBrowser({
             <div className="flex flex-wrap items-center gap-3">
               <div className="relative min-w-[200px] flex-1 sm:w-60 sm:flex-none">
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#8f6076]"
+                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#5f7b98]"
                   aria-hidden="true"
                 />
                 <input
@@ -250,20 +250,20 @@ export function CatalogBrowser({
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search products..."
                   aria-label="Search catalogue"
-                  className="h-10 w-full rounded-lg border border-[#f0c7da] bg-white pr-3 pl-9 text-sm text-[#1e0a14] placeholder:text-[#8f6076] focus:border-[#0066c4] focus:outline-none"
+                  className="h-10 w-full rounded-lg border border-[#c4dcf2] bg-white pr-3 pl-9 text-sm text-[#08192b] placeholder:text-[#5f7b98] focus:border-[#d80063] focus:outline-none"
                 />
               </div>
 
-              <div className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#f0c7da] bg-white px-3">
+              <div className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#c4dcf2] bg-white px-3">
                 <SlidersHorizontal
-                  className="h-3.5 w-3.5 text-[#b00050]"
+                  className="h-3.5 w-3.5 text-[#00529e]"
                   aria-hidden="true"
                 />
                 <select
                   value={sortMode}
                   onChange={(e) => setSortMode(e.target.value as SortMode)}
                   aria-label="Sort products"
-                  className="bg-transparent text-xs font-semibold text-[#1e0a14] focus:outline-none"
+                  className="bg-transparent text-xs font-semibold text-[#08192b] focus:outline-none"
                 >
                   <option value="featured">Featured Order</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -278,8 +278,8 @@ export function CatalogBrowser({
                 aria-pressed={inStockOnly}
                 className={`inline-flex h-10 items-center rounded-lg border px-3.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                   inStockOnly
-                    ? 'border-[#0066c4] bg-[#0066c4] text-white'
-                    : 'border-[#f0c7da] bg-white text-[#664454] hover:border-[#0066c4] hover:text-[#0066c4]'
+                    ? 'border-[#d80063] bg-[#d80063] text-white'
+                    : 'border-[#c4dcf2] bg-white text-[#3f5872] hover:border-[#d80063] hover:text-[#d80063]'
                 }`}
               >
                 In Stock Only
@@ -288,16 +288,16 @@ export function CatalogBrowser({
           </div>
 
           {/* Preparation Sub-Filter & Tilapia Pack Guide */}
-          <div className="flex flex-col gap-2.5 rounded-xl border border-[#f0c7da] bg-[#fae6ef]/70 px-4 py-3 xl:flex-row xl:items-center xl:justify-between">
+          <div className="flex flex-col gap-2.5 rounded-xl border border-[#c4dcf2] bg-[#e2eef9]/70 px-4 py-3 xl:flex-row xl:items-center xl:justify-between">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 text-xs font-medium text-[#664454]">Prep:</span>
+              <span className="mr-1 text-xs font-medium text-[#3f5872]">Prep:</span>
               <button
                 type="button"
                 onClick={() => setSelectedPrep('ALL')}
                 className={`h-8 rounded-md px-2.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                   selectedPrep === 'ALL'
-                    ? 'bg-[#0066c4] text-white'
-                    : 'text-[#664454] hover:bg-white hover:text-[#1e0a14]'
+                    ? 'bg-[#d80063] text-white'
+                    : 'text-[#3f5872] hover:bg-white hover:text-[#08192b]'
                 }`}
               >
                 All Cuts
@@ -309,8 +309,8 @@ export function CatalogBrowser({
                   onClick={() => setSelectedPrep(prep.name)}
                   className={`h-8 rounded-md px-2.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                     selectedPrep === prep.name
-                      ? 'bg-[#0066c4] text-white'
-                      : 'text-[#664454] hover:bg-white hover:text-[#1e0a14]'
+                      ? 'bg-[#d80063] text-white'
+                      : 'text-[#3f5872] hover:bg-white hover:text-[#08192b]'
                   }`}
                 >
                   {prep.name} ({prep.count})
@@ -318,8 +318,8 @@ export function CatalogBrowser({
               ))}
             </div>
 
-            <p className="text-xs text-[#664454] sm:whitespace-nowrap">
-              <strong className="font-semibold text-[#1e0a14]">Tilapia Packs:</strong>{' '}
+            <p className="text-xs text-[#3f5872] sm:whitespace-nowrap">
+              <strong className="font-semibold text-[#08192b]">Tilapia Packs:</strong>{' '}
               Small (6 pcs) · Medium (3 pcs) · Large–Largest (2 pcs)
             </p>
           </div>
@@ -327,16 +327,16 @@ export function CatalogBrowser({
 
         {/* Error State */}
         {snapshot.error && snapshot.products.length === 0 ? (
-          <div className="rounded-2xl border border-[#f0c7da] bg-white p-12 text-center">
-            <p className="font-display text-xl font-semibold text-[#1e0a14]">
+          <div className="rounded-2xl border border-[#c4dcf2] bg-white p-12 text-center">
+            <p className="font-display text-xl font-semibold text-[#08192b]">
               Catalogue temporarily unreachable
             </p>
-            <p className="mt-2 text-sm text-[#664454]">{snapshot.error}</p>
+            <p className="mt-2 text-sm text-[#3f5872]">{snapshot.error}</p>
             <button
               type="button"
               onClick={handleRetry}
               disabled={isRefreshing}
-              className="blue-action mt-5 inline-flex h-10 items-center gap-2 rounded-lg px-5 text-sm font-semibold disabled:opacity-60"
+              className="pink-action mt-5 inline-flex h-10 items-center gap-2 rounded-lg px-5 text-sm font-semibold disabled:opacity-60"
             >
               <RefreshCw
                 className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`}
@@ -346,11 +346,11 @@ export function CatalogBrowser({
             </button>
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="rounded-2xl border border-[#f0c7da] bg-white p-12 text-center">
-            <p className="font-display text-xl font-semibold text-[#1e0a14]">
+          <div className="rounded-2xl border border-[#c4dcf2] bg-white p-12 text-center">
+            <p className="font-display text-xl font-semibold text-[#08192b]">
               No matching items found
             </p>
-            <p className="mt-2 text-sm text-[#664454]">
+            <p className="mt-2 text-sm text-[#3f5872]">
               Adjust your search term or clear the filters to view all{' '}
               {snapshot.products.length} available products.
             </p>
@@ -362,7 +362,7 @@ export function CatalogBrowser({
                 setSearchQuery('');
                 setInStockOnly(false);
               }}
-              className="blue-action mt-5 inline-flex h-10 items-center rounded-lg px-5 text-sm font-semibold"
+              className="pink-action mt-5 inline-flex h-10 items-center rounded-lg px-5 text-sm font-semibold"
             >
               Reset Filters
             </button>
@@ -379,7 +379,7 @@ export function CatalogBrowser({
                 <Link
                   key={product.id}
                   href={`/products/${product.slug}`}
-                  className="group relative block overflow-hidden rounded-2xl bg-[#260716] ring-1 ring-[#f0c7da] shadow-[0_16px_32px_-20px_rgba(153,0,70,0.42)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066c4]"
+                  className="group relative block overflow-hidden rounded-2xl bg-[#061b30] ring-1 ring-[#c4dcf2] shadow-[0_16px_32px_-20px_rgba(0,68,133,0.42)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d80063]"
                 >
                   <div className="aspect-[4/3] w-full overflow-hidden">
                     <ProductImage
@@ -389,7 +389,7 @@ export function CatalogBrowser({
                       className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1f0411]/90 via-[#1f0411]/30 to-[#1f0411]/10 transition-opacity duration-300 group-hover:from-[#1f0411]/95" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041526]/90 via-[#041526]/30 to-[#041526]/10 transition-opacity duration-300 group-hover:from-[#041526]/95" />
 
                   {/* Top-Right Blue Quick Add Action */}
                   <div className="absolute top-3.5 right-3.5 z-10 flex items-center gap-2">
@@ -402,7 +402,7 @@ export function CatalogBrowser({
                           openDrawer();
                         }}
                         aria-label="Open order basket"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#d80063] shadow-sm transition-colors hover:bg-[#fdf2f7]"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#0066c4] shadow-sm transition-colors hover:bg-[#f0f6fc]"
                       >
                         <ShoppingBag className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -414,8 +414,8 @@ export function CatalogBrowser({
                       aria-label={`Add ${title} to basket`}
                       className={`inline-flex h-9 items-center gap-1 rounded-lg px-3.5 text-xs font-semibold ring-1 ring-white/25 backdrop-blur-md transition-colors whitespace-nowrap shrink-0 ${
                         justAdded
-                          ? 'bg-white text-[#0066c4]'
-                          : 'bg-[#0066c4]/92 text-white hover:bg-[#00529e]'
+                          ? 'bg-white text-[#d80063]'
+                          : 'bg-[#d80063]/92 text-white hover:bg-[#b50053]'
                       } disabled:cursor-not-allowed disabled:bg-black/45 disabled:text-white/50 disabled:ring-0`}
                     >
                       {justAdded ? (
@@ -436,7 +436,7 @@ export function CatalogBrowser({
 
                   {/* Bottom Editorial Overlay */}
                   <div className="absolute right-5 bottom-4 left-5 text-white">
-                    <p className="text-[11px] font-medium tracking-wide text-[#ffdce9]">
+                    <p className="text-[11px] font-medium tracking-wide text-[#d6eaff]">
                       {product.category} <span aria-hidden="true">·</span> {prepLabel}
                     </p>
                     <div className="mt-1 flex items-end justify-between gap-3">

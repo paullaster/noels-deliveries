@@ -5,19 +5,20 @@ import {
   COMPANY_BRANCHES,
   COMPANY_PHONE_DISPLAY,
   SHOP_BASE_URL,
+  SHOP_HOST,
 } from '@/lib/format';
 
 export function SiteFooter() {
   return (
     <footer
       id="contact"
-      className="pink-footer border-t border-white/15 py-12 text-sm text-[#f9d8e7]"
+      className="blue-footer border-t border-white/15 py-12 text-sm text-[#d6e8fb]"
     >
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
             <BrandMark inverted size="footer" />
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#f9d8e7]/90">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#d6e8fb]/90">
               Delivering freshness on every meal. Lake Victoria fish, free-range
               Kienyeji chicken, and indigenous farm produce prepared in Nairobi.
             </p>
@@ -33,7 +34,7 @@ export function SiteFooter() {
                   <dt className="text-[11px] font-semibold tracking-wide text-white/90 uppercase">
                     {branch.name}
                   </dt>
-                  <dd className="mt-0.5 text-[#f9d8e7]/90">
+                  <dd className="mt-0.5 text-[#d6e8fb]/90">
                     {branch.fullAddress}
                   </dd>
                 </div>
@@ -47,7 +48,7 @@ export function SiteFooter() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="blue-action inline-flex h-9 items-center rounded-lg px-3.5 font-mono text-xs font-semibold ring-1 ring-white/25 transition-colors"
+                    className="pink-action inline-flex h-9 items-center rounded-lg px-3.5 font-mono text-xs font-semibold ring-1 ring-white/25 transition-colors"
                   >
                     {COMPANY_PHONE_DISPLAY}
                   </a>
@@ -92,7 +93,7 @@ export function SiteFooter() {
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-white"
                 >
-                  shop.noelsdeliveries.com
+                  {SHOP_HOST}
                 </a>
               </li>
               <li>
@@ -109,7 +110,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 text-xs text-[#f9d8e7]/75 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 text-xs text-[#d6e8fb]/75 sm:flex-row sm:items-center">
           <p>© 2026 Noels Fish Delivery. All rights reserved.</p>
           <p>Fresh Fish, Swift Delivery</p>
         </div>

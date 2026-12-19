@@ -1,27 +1,27 @@
 @import "tailwindcss";
 
 :root {
+  --brand-blue: #0066c4;
+  --brand-blue-deep: #004485;
+  --brand-blue-velvet: #002f5e;
+  --brand-blue-bright: #1a82e2;
+  --brand-blue-soft: #cce1f5;
+  --brand-blue-blush: #f0f6fc;
+  --brand-blue-mist: #e2eef9;
+  --brand-blue-line: #c4dcf2;
+  --brand-blue-ink: #00529e;
+
   --brand-pink: #d80063;
-  --brand-pink-deep: #9e0048;
-  --brand-pink-velvet: #7a0038;
-  --brand-pink-bright: #ec0d72;
-  --brand-pink-soft: #f8d1e3;
-  --brand-pink-blush: #fdf2f7;
-  --brand-pink-rose: #fae6ef;
-  --brand-pink-line: #f0c7da;
+  --brand-pink-hover: #b50053;
+  --brand-pink-deep: #8f0041;
+  --brand-pink-soft: #fae6ef;
   --brand-pink-ink: #b00050;
 
-  --brand-blue: #0066c4;
-  --brand-blue-hover: #00529e;
-  --brand-blue-deep: #003e78;
-  --brand-blue-soft: #e6f0fb;
-  --brand-blue-ink: #0054a3;
-
-  --canvas: #fdf2f7;
+  --canvas: #f0f6fc;
   --surface: #ffffff;
-  --ink: #1e0a14;
-  --ink-body: #3d1f2e;
-  --ink-muted: #664454;
+  --ink: #08192b;
+  --ink-body: #1a3047;
+  --ink-muted: #3f5872;
 }
 
 @theme inline {
@@ -34,27 +34,27 @@ html {
   scroll-behavior: smooth;
 }
 
-.pink-stage {
+.blue-stage {
   background:
-    radial-gradient(62% 72% at 86% 18%, rgba(255, 118, 180, 0.28) 0%, rgba(216, 0, 99, 0) 68%),
-    radial-gradient(50% 60% at 10% 85%, rgba(0, 102, 196, 0.22) 0%, rgba(216, 0, 99, 0) 70%),
-    linear-gradient(135deg, #d80063 0%, #c20058 54%, #990046 100%);
+    radial-gradient(62% 72% at 86% 18%, rgba(70, 165, 255, 0.30) 0%, rgba(0, 102, 196, 0) 68%),
+    radial-gradient(50% 60% at 10% 85%, rgba(216, 0, 99, 0.24) 0%, rgba(0, 102, 196, 0) 70%),
+    linear-gradient(135deg, #0066c4 0%, #0057a8 54%, #004485 100%);
 }
 
-.pink-footer {
+.blue-footer {
   background:
-    radial-gradient(45% 80% at 100% 0%, rgba(0, 102, 196, 0.18) 0%, rgba(122, 0, 56, 0) 65%),
-    linear-gradient(180deg, #990046 0%, #7a0038 100%);
+    radial-gradient(45% 80% at 100% 0%, rgba(216, 0, 99, 0.20) 0%, rgba(0, 47, 94, 0) 65%),
+    linear-gradient(180deg, #004485 0%, #002f5e 100%);
 }
 
-.blue-action {
-  background-color: var(--brand-blue);
+.pink-action {
+  background-color: var(--brand-pink);
   color: #ffffff;
-  box-shadow: 0 10px 24px -12px rgba(0, 58, 118, 0.58);
+  box-shadow: 0 10px 24px -12px rgba(153, 0, 70, 0.58);
 }
 
-.blue-action:hover:not(:disabled) {
-  background-color: var(--brand-blue-hover);
+.pink-action:hover:not(:disabled) {
+  background-color: var(--brand-pink-hover);
 }
 
 @keyframes heroSlideFade {

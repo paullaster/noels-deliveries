@@ -67,13 +67,13 @@ export function BasketDrawer() {
       <div className="fixed inset-0" onClick={closeDrawer} aria-hidden="true" />
       <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-2xl">
         {/* Berry Pink Drawer Header */}
-        <div className="pink-stage flex items-center justify-between px-6 py-4 text-white">
+        <div className="blue-stage flex items-center justify-between px-6 py-4 text-white">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-5 w-5 text-white" aria-hidden="true" />
             <h2 className="font-display text-xl font-semibold text-white">
               Order Basket
             </h2>
-            <span className="font-mono text-xs text-[#ffd6e8] tabular-nums">
+            <span className="font-mono text-xs text-[#cce5ff] tabular-nums">
               ({totalCount})
             </span>
           </div>
@@ -91,30 +91,30 @@ export function BasketDrawer() {
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#fbebf4] text-[#d80063]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#e2eef9] text-[#0066c4]">
                 <ShoppingBag className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 font-display text-lg font-semibold text-[#1e0a14]">
+              <h3 className="mt-4 font-display text-lg font-semibold text-[#08192b]">
                 Your basket is empty
               </h3>
-              <p className="mt-1.5 max-w-xs text-sm text-[#664454]">
+              <p className="mt-1.5 max-w-xs text-sm text-[#3f5872]">
                 Select fresh Lake Victoria tilapia, crispy omena, Kienyeji
                 chicken, or farm greens from the catalogue.
               </p>
               <button
                 type="button"
                 onClick={closeDrawer}
-                className="blue-action mt-6 inline-flex h-10 items-center justify-center rounded-lg px-5 text-sm font-semibold transition-colors"
+                className="pink-action mt-6 inline-flex h-10 items-center justify-center rounded-lg px-5 text-sm font-semibold transition-colors"
               >
                 Explore Catalogue
               </button>
             </div>
           ) : (
             <div className="space-y-5">
-              <ul className="divide-y divide-[#f0d8e3]">
+              <ul className="divide-y divide-[#d5e5f5]">
                 {items.map((item) => (
                   <li key={item.id} className="flex gap-4 py-4 first:pt-0">
-                    <div className="h-20 w-24 shrink-0 overflow-hidden rounded-lg bg-[#fae6ef]">
+                    <div className="h-20 w-24 shrink-0 overflow-hidden rounded-lg bg-[#e2eef9]">
                       <ProductImage
                         src={item.imageUrl}
                         alt={item.name}
@@ -124,15 +124,15 @@ export function BasketDrawer() {
                     <div className="flex min-w-0 flex-1 flex-col justify-between">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <p className="text-xs text-[#664454]">{item.category}</p>
-                          <p className="truncate text-sm font-semibold text-[#1e0a14]">
+                          <p className="text-xs text-[#3f5872]">{item.category}</p>
+                          <p className="truncate text-sm font-semibold text-[#08192b]">
                             {item.name}
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => removeItem(item.id)}
-                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#664454] transition-colors hover:bg-[#fae6ef] hover:text-[#d80063]"
+                          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-[#3f5872] transition-colors hover:bg-[#e2eef9] hover:text-[#0066c4]"
                           aria-label={`Remove ${item.name}`}
                         >
                           <Trash2 className="h-4 w-4" />
@@ -140,18 +140,18 @@ export function BasketDrawer() {
                       </div>
 
                       <div className="mt-2 flex items-center justify-between">
-                        <div className="inline-flex items-center rounded-lg border border-[#e8cad8]">
+                        <div className="inline-flex items-center rounded-lg border border-[#b8d3ec]">
                           <button
                             type="button"
                             onClick={() =>
                               updateQuantity(item.id, item.quantity - 1)
                             }
-                            className="inline-flex h-8 w-8 items-center justify-center text-[#664454] hover:text-[#1e0a14]"
+                            className="inline-flex h-8 w-8 items-center justify-center text-[#3f5872] hover:text-[#08192b]"
                             aria-label={`Decrease ${item.name} quantity`}
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
-                          <span className="w-8 text-center font-mono text-xs font-medium text-[#1e0a14] tabular-nums">
+                          <span className="w-8 text-center font-mono text-xs font-medium text-[#08192b] tabular-nums">
                             {item.quantity}
                           </span>
                           <button
@@ -159,13 +159,13 @@ export function BasketDrawer() {
                             onClick={() =>
                               updateQuantity(item.id, item.quantity + 1)
                             }
-                            className="inline-flex h-8 w-8 items-center justify-center text-[#664454] hover:text-[#1e0a14]"
+                            className="inline-flex h-8 w-8 items-center justify-center text-[#3f5872] hover:text-[#08192b]"
                             aria-label={`Increase ${item.name} quantity`}
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                        <span className="font-mono text-sm font-semibold text-[#1e0a14] tabular-nums">
+                        <span className="font-mono text-sm font-semibold text-[#08192b] tabular-nums">
                           {formatKes(item.price * item.quantity)}
                         </span>
                       </div>
@@ -174,11 +174,11 @@ export function BasketDrawer() {
                 ))}
               </ul>
 
-              <div className="flex justify-end border-t border-[#f0d8e3] pt-3 text-xs">
+              <div className="flex justify-end border-t border-[#d5e5f5] pt-3 text-xs">
                 <button
                   type="button"
                   onClick={clearBasket}
-                  className="font-semibold text-[#b00050] hover:underline"
+                  className="font-semibold text-[#00529e] hover:underline"
                 >
                   Clear
                 </button>
@@ -189,10 +189,10 @@ export function BasketDrawer() {
 
         {/* Drawer Footer */}
         {items.length > 0 && (
-          <div className="border-t border-[#f0c7da] bg-[#fdf2f7] px-6 py-4">
+          <div className="border-t border-[#c4dcf2] bg-[#f0f6fc] px-6 py-4">
             <div className="flex items-baseline justify-between">
-              <span className="text-sm text-[#664454]">Estimated Subtotal</span>
-              <span className="font-mono text-lg font-semibold text-[#1e0a14] tabular-nums">
+              <span className="text-sm text-[#3f5872]">Estimated Subtotal</span>
+              <span className="font-mono text-lg font-semibold text-[#08192b] tabular-nums">
                 {formatKes(subtotal)}
               </span>
             </div>
@@ -201,7 +201,7 @@ export function BasketDrawer() {
                 href={checkoutUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="blue-action inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg px-5 text-sm font-semibold transition-colors"
+                className="pink-action inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg px-5 text-sm font-semibold transition-colors"
               >
                 <span>Proceed to Checkout</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -210,7 +210,7 @@ export function BasketDrawer() {
                 href={buildWhatsAppOrderUrl(whatsAppText)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-[#e3b2c8] bg-white px-4 text-xs font-semibold text-[#b00050] transition-colors hover:border-[#b00050] hover:bg-[#fae6ef]"
+                className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-lg border border-[#a0c3e4] bg-white px-4 text-xs font-semibold text-[#00529e] transition-colors hover:border-[#00529e] hover:bg-[#e2eef9]"
               >
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Order via WhatsApp</span>

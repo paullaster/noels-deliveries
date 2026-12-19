@@ -97,7 +97,7 @@ async function CachedCollectionCounts() {
           <Link
             key={col.name}
             href={col.href}
-            className="group relative block overflow-hidden rounded-2xl bg-[#260716] ring-1 ring-[#f0c7da] shadow-[0_18px_36px_-22px_rgba(153,0,70,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066c4]"
+            className="group relative block overflow-hidden rounded-2xl bg-[#061b30] ring-1 ring-[#c4dcf2] shadow-[0_18px_36px_-22px_rgba(0,68,133,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d80063]"
           >
             <div className="aspect-[4/3] w-full overflow-hidden">
               <ProductImage
@@ -107,9 +107,9 @@ async function CachedCollectionCounts() {
                 className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               />
             </div>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1f0411]/90 via-[#1f0411]/30 to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041526]/90 via-[#041526]/30 to-transparent" />
             <div className="absolute right-5 bottom-5 left-5 text-white">
-              <p className="text-[11px] font-medium tracking-wide text-[#ffd6e8]">
+              <p className="text-[11px] font-medium tracking-wide text-[#cce5ff]">
                 {col.label}
                 {count > 0 ? ` · ${count} cuts` : ''}
               </p>
@@ -117,7 +117,7 @@ async function CachedCollectionCounts() {
                 <h3 className="font-display text-2xl font-semibold text-white">
                   {col.name}
                 </h3>
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0066c4] text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#d80063] text-white transition-transform duration-200 group-hover:translate-x-0.5">
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
@@ -159,7 +159,7 @@ async function CachedMenuIndex() {
   return (
     <section
       aria-labelledby="full-menu-heading"
-      className="border-t border-[#f0c7da] bg-[#fdf2f7]"
+      className="border-t border-[#c4dcf2] bg-[#f0f6fc]"
     >
       <JsonLd
         data={buildCatalogItemListJsonLd(
@@ -172,17 +172,17 @@ async function CachedMenuIndex() {
       <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:py-16">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold tracking-wider text-[#b00050] uppercase">
+            <p className="text-xs font-semibold tracking-wider text-[#00529e] uppercase">
               Menu &amp; Price List
             </p>
             <h2
               id="full-menu-heading"
-              className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-[#1e0a14] sm:text-3xl"
+              className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-[#08192b] sm:text-3xl"
             >
               Complete Nairobi fish, chicken &amp; farm menu
             </h2>
           </div>
-          <p className="text-xs text-[#664454]">
+          <p className="text-xs text-[#3f5872]">
             Direct prices per pack or kilogram · Dispatched from Jogoo Rd &amp; Lavington branches
           </p>
         </div>
@@ -190,36 +190,36 @@ async function CachedMenuIndex() {
         <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3">
           {orderedGroups.map(([categoryName, items]) => (
             <div key={categoryName}>
-              <div className="flex items-baseline justify-between border-b border-[#e5b3ca] pb-2">
-                <h3 className="font-display text-lg font-semibold text-[#1e0a14]">
+              <div className="flex items-baseline justify-between border-b border-[#a6c7e6] pb-2">
+                <h3 className="font-display text-lg font-semibold text-[#08192b]">
                   <Link
                     href={`/catalogue?category=${encodeURIComponent(categoryName)}`}
-                    className="transition-colors hover:text-[#b00050]"
+                    className="transition-colors hover:text-[#00529e]"
                   >
                     {categoryName}
                   </Link>
                 </h3>
-                <span className="font-mono text-[11px] text-[#8f6076]">
+                <span className="font-mono text-[11px] text-[#5f7b98]">
                   {items.length}
                 </span>
               </div>
-              <ul className="divide-y divide-[#f2d4e2]">
+              <ul className="divide-y divide-[#d5e5f5]">
                 {items.map((item) => (
                   <li key={item.id}>
                     <Link
                       href={`/products/${item.slug}`}
-                      className="group flex items-baseline justify-between gap-3 py-2.5 text-sm transition-colors hover:text-[#b00050]"
+                      className="group flex items-baseline justify-between gap-3 py-2.5 text-sm transition-colors hover:text-[#00529e]"
                     >
                       <span className="min-w-0">
-                        <span className="font-medium text-[#1e0a14] group-hover:text-[#b00050]">
+                        <span className="font-medium text-[#08192b] group-hover:text-[#00529e]">
                           {formatProductTitle(item.name)}
                         </span>
-                        <span className="block text-[11px] text-[#7c5667]">
+                        <span className="block text-[11px] text-[#536e8a]">
                           {getPreparationStyle(item)} · Per{' '}
                           {item.baseUnitName.toLowerCase()}
                         </span>
                       </span>
-                      <span className="shrink-0 font-mono text-xs font-semibold text-[#0066c4] tabular-nums">
+                      <span className="shrink-0 font-mono text-xs font-semibold text-[#d80063] tabular-nums">
                         {formatKes(item.price)}
                       </span>
                     </Link>
@@ -239,27 +239,27 @@ export default function HomePage() {
     <>
       <Suspense
         fallback={
-          <div className="pink-stage h-[580px] border-b border-white/15" />
+          <div className="blue-stage h-[580px] border-b border-white/15" />
         }
       >
         <CachedHero />
       </Suspense>
 
       {/* Focused Collection Gateway on Blush Silk Canvas */}
-      <section className="bg-[#fdf2f7]">
+      <section className="bg-[#f0f6fc]">
         <div className="mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:py-20">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold tracking-wider text-[#b00050] uppercase">
+              <p className="text-xs font-semibold tracking-wider text-[#00529e] uppercase">
                 Browse by Collection
               </p>
-              <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#1e0a14] sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#08192b] sm:text-4xl">
                 Curated for everyday kitchens
               </h2>
             </div>
             <Link
               href="/catalogue"
-              className="blue-action inline-flex h-10 items-center gap-1.5 self-start rounded-lg px-4 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors sm:self-auto"
+              className="pink-action inline-flex h-10 items-center gap-1.5 self-start rounded-lg px-4 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors sm:self-auto"
             >
               <span>Open full catalogue</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -272,7 +272,7 @@ export default function HomePage() {
                 {Array.from({ length: 3 }).map((_, idx) => (
                   <div
                     key={idx}
-                    className="aspect-[4/3] animate-pulse rounded-2xl bg-[#fae6ef]"
+                    className="aspect-[4/3] animate-pulse rounded-2xl bg-[#e2eef9]"
                   />
                 ))}
               </div>
@@ -284,24 +284,24 @@ export default function HomePage() {
       </section>
 
       {/* Velvet Rose Split into Dedicated Pages */}
-      <section className="border-t border-[#f0c7da] bg-[#fae6ef]">
+      <section className="border-t border-[#c4dcf2] bg-[#e2eef9]">
         <div className="mx-auto max-w-[1280px] px-4 py-14 sm:px-6 lg:py-16">
-          <div className="grid grid-cols-1 divide-y divide-[#ecc0d4] md:grid-cols-2 md:divide-x md:divide-y-0">
+          <div className="grid grid-cols-1 divide-y divide-[#b6d2ec] md:grid-cols-2 md:divide-x md:divide-y-0">
             <div className="pb-8 md:pr-10 md:pb-0">
-              <p className="text-xs font-semibold tracking-wider text-[#b00050] uppercase">
+              <p className="text-xs font-semibold tracking-wider text-[#00529e] uppercase">
                 Delivery &amp; Wholesale
               </p>
-              <h2 className="mt-2 font-display text-2xl font-semibold text-[#1e0a14] sm:text-3xl [text-wrap:balance]">
+              <h2 className="mt-2 font-display text-2xl font-semibold text-[#08192b] sm:text-3xl [text-wrap:balance]">
                 Scheduled Nairobi routes, hot meals &amp; bulk supply
               </h2>
-              <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#664454]">
+              <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#3f5872]">
                 Dispatched daily from Nile Road (off Jogoo Road) and Starry Park
                 by Westfield (Ole Dume Road, Lavington) for family tables,
                 schools, hospitality kitchens, and vacuum-sealed travel packs.
               </p>
               <Link
                 href="/services"
-                className="blue-action mt-6 inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors"
+                className="pink-action mt-6 inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors"
               >
                 <span>Explore services &amp; quotes</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -309,20 +309,20 @@ export default function HomePage() {
             </div>
 
             <div className="pt-8 md:pt-0 md:pl-10">
-              <p className="text-xs font-semibold tracking-wider text-[#b00050] uppercase">
+              <p className="text-xs font-semibold tracking-wider text-[#00529e] uppercase">
                 Our Standard
               </p>
-              <h2 className="mt-2 font-display text-2xl font-semibold text-[#1e0a14] sm:text-3xl [text-wrap:balance]">
+              <h2 className="mt-2 font-display text-2xl font-semibold text-[#08192b] sm:text-3xl [text-wrap:balance]">
                 Hygienically sealed with purpose in every order
               </h2>
-              <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#664454]">
+              <p className="mt-2.5 max-w-md text-sm leading-relaxed text-[#3f5872]">
                 Every order supports children living with Cerebral Palsy while
                 upholding strict sourcing, cleaning, and cold-chain standards.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link
                   href="/our-standard"
-                  className="blue-action inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors"
+                  className="pink-action inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-xs font-semibold transition-colors"
                 >
                   <span>Read our story</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -331,7 +331,7 @@ export default function HomePage() {
                   href="/assets/aistudio/Noels_Company_Profile-v2_8df6e7fa.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#e3b2c8] bg-white/80 px-4 text-xs font-semibold text-[#b00050] transition-colors hover:border-[#b00050] hover:bg-white"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#a0c3e4] bg-white/80 px-4 text-xs font-semibold text-[#00529e] transition-colors hover:border-[#00529e] hover:bg-white"
                 >
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Company Profile</span>

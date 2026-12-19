@@ -1,9 +1,5 @@
 import type { MetadataRoute } from 'next';
-import {
-  BRAND_LOGO_PATH,
-  DEFAULT_DESCRIPTION,
-  SITE_NAME,
-} from '@/lib/seo';
+import { DEFAULT_DESCRIPTION, SITE_NAME } from '@/lib/seo';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
@@ -12,19 +8,21 @@ export default function manifest(): MetadataRoute.Manifest {
     description: DEFAULT_DESCRIPTION,
     start_url: '/',
     display: 'standalone',
-    background_color: '#fdf2f7',
-    theme_color: '#d80063',
+    background_color: '#f0f6fc',
+    theme_color: '#0066c4',
     lang: 'en-KE',
     icons: [
       {
-        src: BRAND_LOGO_PATH,
-        sizes: '512x512',
-        type: 'image/png',
-      },
-      {
-        src: BRAND_LOGO_PATH,
+        src: '/icon-192.png',
         sizes: '192x192',
         type: 'image/png',
+        purpose: 'any',
+      },
+      {
+        src: '/icon-512.png',
+        sizes: '512x512',
+        type: 'image/png',
+        purpose: 'any',
       },
     ],
   };

@@ -8,6 +8,7 @@ import {
   getEditorialProductSummary,
   getPreparationStyle,
   SHOP_BASE_URL,
+  SHOP_HOST,
 } from '@/lib/format';
 
 export const SITE_NAME = 'Noels Fish Delivery';
@@ -89,7 +90,7 @@ export const SERVICES_FAQS = [
   {
     question: 'How do I place an order with Noels Fish Delivery?',
     answer:
-      'Add items directly to your basket on this site to send your order via WhatsApp (+254 799 049 181), or purchase directly on our official shop at shop.noelsdeliveries.com.',
+      `Add items directly to your basket on this site to check out via ${SHOP_HOST} or send your order on WhatsApp (+254 799 049 181).`,
   },
 ] as const;
 

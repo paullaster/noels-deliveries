@@ -112,14 +112,14 @@ async function CachedRelatedProducts({
   if (related.length === 0) return null;
 
   return (
-    <section className="mt-16 border-t border-[#f0c7da] pt-12">
+    <section className="mt-16 border-t border-[#c4dcf2] pt-12">
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="font-display text-2xl font-semibold text-[#1e0a14]">
+        <h2 className="font-display text-2xl font-semibold text-[#08192b]">
           More from {category}
         </h2>
         <Link
           href={`/catalogue?category=${encodeURIComponent(category)}`}
-          className="text-sm font-semibold text-[#0066c4] hover:underline"
+          className="text-sm font-semibold text-[#d80063] hover:underline"
         >
           View all
         </Link>
@@ -133,7 +133,7 @@ async function CachedRelatedProducts({
             <Link
               key={item.id}
               href={`/products/${item.slug}`}
-              className="group relative block overflow-hidden rounded-2xl bg-[#260716] ring-1 ring-[#f0c7da] shadow-[0_14px_28px_-18px_rgba(153,0,70,0.4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066c4]"
+              className="group relative block overflow-hidden rounded-2xl bg-[#061b30] ring-1 ring-[#c4dcf2] shadow-[0_14px_28px_-18px_rgba(0,68,133,0.4)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d80063]"
             >
               <div className="aspect-[4/3] w-full overflow-hidden">
                 <ProductImage
@@ -143,9 +143,9 @@ async function CachedRelatedProducts({
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
               </div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1f0411]/90 via-[#1f0411]/30 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041526]/90 via-[#041526]/30 to-transparent" />
               <div className="absolute right-4 bottom-4 left-4 text-white">
-                <p className="text-[11px] font-medium text-[#ffdce9]">
+                <p className="text-[11px] font-medium text-[#d6eaff]">
                   {item.category} <span aria-hidden="true">·</span> {itemPrep}
                 </p>
                 <div className="mt-1 flex items-end justify-between gap-3">
@@ -187,7 +187,7 @@ async function ProductDetailContent({
   const prepStyle = getPreparationStyle(product);
 
   return (
-    <div className="bg-[#fdf2f7]">
+    <div className="bg-[#f0f6fc]">
       <JsonLd data={buildProductJsonLd(product)} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
@@ -201,10 +201,10 @@ async function ProductDetailContent({
         ])}
       />
       <div className="mx-auto max-w-[1280px] px-4 py-10 sm:px-6 lg:py-14">
-        <div className="mb-8 flex flex-wrap items-center gap-3 text-xs text-[#664454]">
+        <div className="mb-8 flex flex-wrap items-center gap-3 text-xs text-[#3f5872]">
           <Link
             href="/catalogue"
-            className="inline-flex items-center gap-1.5 font-semibold text-[#0066c4] transition-colors hover:text-[#004e9a]"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#d80063] transition-colors hover:text-[#b50053]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Back to Catalogue</span>
@@ -212,12 +212,12 @@ async function ProductDetailContent({
           <span aria-hidden="true">/</span>
           <Link
             href={`/catalogue?category=${encodeURIComponent(product.category)}`}
-            className="transition-colors hover:text-[#b00050]"
+            className="transition-colors hover:text-[#00529e]"
           >
             {product.category}
           </Link>
           <span aria-hidden="true">/</span>
-          <span className="font-mono text-[#8f6076]">{product.sku}</span>
+          <span className="font-mono text-[#5f7b98]">{product.sku}</span>
         </div>
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
@@ -227,13 +227,13 @@ async function ProductDetailContent({
 
           <div className="space-y-6 lg:col-span-5">
             <div>
-              <p className="text-xs font-semibold tracking-wider text-[#b00050] uppercase">
+              <p className="text-xs font-semibold tracking-wider text-[#00529e] uppercase">
                 {product.category} · {prepStyle}
               </p>
-              <h1 className="mt-2 font-display text-3xl leading-tight font-semibold text-[#1e0a14] sm:text-4xl [text-wrap:balance]">
+              <h1 className="mt-2 font-display text-3xl leading-tight font-semibold text-[#08192b] sm:text-4xl [text-wrap:balance]">
                 {displayTitle}
               </h1>
-              <p className="mt-3 text-base leading-relaxed text-[#664454]">
+              <p className="mt-3 text-base leading-relaxed text-[#3f5872]">
                 {summary}
               </p>
             </div>
@@ -241,36 +241,36 @@ async function ProductDetailContent({
             <ProductPurchaseModule product={product} />
 
             {/* Specifications & Handling Table */}
-            <div className="rounded-2xl border border-[#f0c7da] bg-white p-6">
-              <h2 className="text-xs font-semibold tracking-wider text-[#b00050] uppercase">
+            <div className="rounded-2xl border border-[#c4dcf2] bg-white p-6">
+              <h2 className="text-xs font-semibold tracking-wider text-[#00529e] uppercase">
                 Product Details
               </h2>
-              <dl className="mt-4 divide-y divide-[#f5d9e6] text-sm">
+              <dl className="mt-4 divide-y divide-[#d5e5f5] text-sm">
                 <div className="flex justify-between py-2.5">
-                  <dt className="text-[#664454]">Category</dt>
-                  <dd className="font-medium text-[#1e0a14]">{product.category}</dd>
+                  <dt className="text-[#3f5872]">Category</dt>
+                  <dd className="font-medium text-[#08192b]">{product.category}</dd>
                 </div>
                 <div className="flex justify-between py-2.5">
-                  <dt className="text-[#664454]">Packaging Unit</dt>
-                  <dd className="font-medium text-[#1e0a14]">
+                  <dt className="text-[#3f5872]">Packaging Unit</dt>
+                  <dd className="font-medium text-[#08192b]">
                     {product.baseUnitName} ({product.baseUnitCode})
                   </dd>
                 </div>
                 <div className="flex justify-between py-2.5">
-                  <dt className="text-[#664454]">SKU</dt>
-                  <dd className="font-mono text-xs font-medium text-[#1e0a14]">
+                  <dt className="text-[#3f5872]">SKU</dt>
+                  <dd className="font-mono text-xs font-medium text-[#08192b]">
                     {product.sku}
                   </dd>
                 </div>
                 {product.specifications.map((spec) => (
                   <div key={spec.key} className="flex justify-between py-2.5">
-                    <dt className="text-[#664454]">{spec.key}</dt>
-                    <dd className="font-medium text-[#1e0a14]">{spec.value}</dd>
+                    <dt className="text-[#3f5872]">{spec.key}</dt>
+                    <dd className="font-medium text-[#08192b]">{spec.value}</dd>
                   </div>
                 ))}
                 <div className="flex justify-between py-2.5">
-                  <dt className="text-[#664454]">Dispatch</dt>
-                  <dd className="font-medium text-[#1e0a14]">
+                  <dt className="text-[#3f5872]">Dispatch</dt>
+                  <dd className="font-medium text-[#08192b]">
                     Nairobi &amp; Travel-Sealed
                   </dd>
                 </div>
@@ -292,10 +292,10 @@ function ProductDetailSkeleton() {
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6">
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-        <div className="aspect-[4/3] animate-pulse rounded-2xl bg-[#fae6ef] lg:col-span-7" />
+        <div className="aspect-[4/3] animate-pulse rounded-2xl bg-[#e2eef9] lg:col-span-7" />
         <div className="space-y-4 lg:col-span-5">
-          <div className="h-8 w-3/4 animate-pulse rounded-lg bg-[#fae6ef]" />
-          <div className="h-44 animate-pulse rounded-2xl bg-[#fae6ef]" />
+          <div className="h-8 w-3/4 animate-pulse rounded-lg bg-[#e2eef9]" />
+          <div className="h-44 animate-pulse rounded-2xl bg-[#e2eef9]" />
         </div>
       </div>
     </div>

@@ -1,6 +1,26 @@
 import type { StoreProduct } from '@/types/catalog';
 
-export const SHOP_BASE_URL = 'https://shop.noelsdeliveries.com';
+const DEFAULT_SHOP_URL = 'https://shop.noelsdeliveries.com';
+
+function normalizeBaseUrl(raw: string | undefined): string {
+  const candidate = raw?.trim();
+  if (!candidate) return DEFAULT_SHOP_URL;
+  const withProtocol = /^https?:\/\//i.test(candidate)
+    ? candidate
+    : `https://${candidate}`;
+  return withProtocol.replace(/\/+$/, '');
+}
+
+export const SHOP_BASE_URL = normalizeBaseUrl(process.env.NEXT_PUBLIC_SHOP_URL);
+
+export const SHOP_HOST = (() => {
+  try {
+    return new URL(SHOP_BASE_URL).hostname;
+  } catch {
+    return 'shop.noelsdeliveries.com';
+  }
+})();
+
 export const WHATSAPP_NUMBER = '254799049181';
 export const COMPANY_PHONE_DISPLAY = '+254 799 049 181';
 export const COMPANY_BRANCHES = [

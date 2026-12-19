@@ -45,11 +45,11 @@ export function ProductImage({
   if (!activeSrc || completelyFailed) {
     return (
       <div
-        className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#fbebf4] via-[#f4f4f5] to-[#eaf2fb] p-4 text-center ${className}`}
+        className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#e2eef9] via-[#f4f4f5] to-[#fae6ef] p-4 text-center ${className}`}
         role="img"
         aria-label={alt}
       >
-        <Fish className="h-8 w-8 text-[#0066c4]/60" strokeWidth={1.5} aria-hidden="true" />
+        <Fish className="h-8 w-8 text-[#d80063]/60" strokeWidth={1.5} aria-hidden="true" />
         <span className="mt-2 line-clamp-2 max-w-[18ch] text-xs font-medium text-[#52525b]">
           {alt}
         </span>
